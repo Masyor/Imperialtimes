@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Times - Administratum Archive</title>
+    <link rel="stylesheet" href="news3.css">
+</head>
+<body>
+
+    <div class="parchment">
+        <header class="masthead">
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+    <h1>THE IMPERIAL TIMES</h1>
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+</header>
+
+        <div class="data-bar">
+            <span>I hope this doesn't break my auto-numberer</span>
+            <span>Issue #100</span>
+        </div>
+
+        <main class="news-grid" id="main-content"></main>
+    </div>
+
+    <button id="download-btn" onclick="downloadNewspaper()">
+        Archive for Administratum
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        /**
+         * type: 'feature' (3 col), 'mid' (2 col), 'standard' (1 col), 'sidebar' (box)
+                title: `TITLE`,
+                author: `name`,
+                type: `see above`,
+                image: `link`,
+                caption: `cap`,
+                content: `blah`
+         */
+        const issueData = [
+                                  {
+                title: `The Breaking of the Line`,
+                author: `nyxgrid`,
+                type: `feature`,
+                content: `The central road fell quiet for the length of a held breath. Then the Ultramarines reached the T’au second line.
+
+It was a proper fortification unlike before. Layered trenches, sensor towers bristling with spotter drones, and Hammerheads dug into revetments with their railguns trained down the road. The Captain studied it from behind a shattered Devilfish hull.
+
+“Brother-Sergeant Valerian. Take the left and draw their fire. Third squad, with me.”
+
+?The left flank moved first, bolters barking, deliberately loud and exposed. Railgun slugs tore up the road in geysers of ferrocrete, and the T’au gunners, drawn by the spectacle, never saw the Captain’s squad slip through the drainage on their right.*
+
+They came up inside the trenches like a blade between ribs. The first Fire Warriors died before they understood, and the trench became a corridor of muzzle flare and detonating bolt rounds. At its end a Crisis suit rose, its fusion blaster glowing white. The Captain dropped beneath the shot and drove his power sword into its leg joint. The machine toppled, and he finished it with a single thrust.
+
+Squad Valerian reached the revetments, and the Hammerheads went up one after another. The second line was gone.
+
+The wounded Sergeant limped forward, refusing the Apothecary’s hand, and saluted. “We lost one brother.”
+
+“We did, his service will be remembered.” the Captain spoke solemnly.
+
+On the wall, the old colonel lowered his manoculars. “Get up” he told his soldiers. “They’ve have opened us the way.”`
+            },
+            {
+                title: `THE SILENT GUNS`,
+                author: `end_of_a_leg`,
+                type: `sidebar`,
+                rowSpan: 2,
+                content: `Time was kept precisely by the Administratum, the date and hour were vital information for coordinating strategies. Unbeknownst to them, the guard had been keeping track as well. So it came to pass, on the 11th minute of the 11th hour of the 11th day of the 11th month of the war, the guns fell silent along the front. For an entire minute, not a shot was fired. Orders from generals and threats from commissars went completely unheeded as guardsmen stepped away from their weapons in a trance. It was feared that the traitors would use this time to attack, but the enemy line was silent, too. In each guardsman's hand there was a set of dog tags which were not their own. Each guardsman held at least one, some held almost a dozen, and a lonely captain held an entire company in his trembling hand. For an entire minute, they spoke not a single word and made not a single sound. For an entire minute, all that the commissars heard was the ghostly rattle of dog tags in the wind, like the rustling of leaves in a graveyard. Nobody spoke, and as the minute ended, the guardsmen took to their guns once again. Some died less than ten seconds after the moment ended, but on that field, no guardsman died forgotten.`
+            },
+          {
+                title: `OPERATION COBALT DOWNPOUR: THE FIGHT FOR MEDRICK SECUNDUS`,
+                author: `thearchivist2444`,
+                type: `mid`,
+                content: `Imperial forces have intensified operations across Medrick Secundus as the 397th Hydraiszen Aeronautica Division joins the fight against the T'au Empire's cowardly expansionist advances. Imperial aeronautica and accompanying ground formations move to challenge the growing T’au presence across the theatre. From battles over Varmek in the west to engagements above the capital, Korrakus, Imperial forces have encountered and decisively crushed the unpleasant xenos scum.
+
+Despite mounting resistance, Imperial forces continue to contest the skies and secure vital routes across the planet as our brave soldiery make the enemy pay for every meter in flesh and every hour in blood. Operation Cobalt Downpour remains ongoing and the battle for Medrick Secundus is far from over.`
+            },
+            {
+                title: `Lamia Prime Update`,
+                author: `mourhurst`,
+                type: `mid`,
+                content: `The situation on Lamia Prime continues to deteriorate as Greenskin numbers swell across the contested frontlines. Imperial reconnaissance reports increasingly large Ork gatherings with fresh warbands seemingly arriving by the hour. Both Imperial and Traitor forces remain entrenched, unable to make meaningful advances as relentless storms caused by the war continue to create a hellish landscape, not to mention the constant Ork raids. Attempts to maneuver heavy armor and munitions have proven increasingly difficult, leaving both armies effectively locked in a brutal stalemate. Imperial command, and likely traitor forces, have deemed any offensive action under the current conditions an unacceptable expenditure of lives and resources for no gain. The main issue faced by both sides is that munitions meant for a coordinated offensive, keep being redirected towards the defence of the line against Orks. Forcing defenders to expend considerable quantities of shells, las-charge cells, and heavy weapons ammunition simply to keep the xenos at bay.`
+            },
+          {
+                title: `Penal Riot Crushed by Arbites`,
+                author: `advictorian6505`,
+                type: `feature`,
+                content: `The Penal World of Altica had lived for over a year in a state of riot until the arrival of the Adeptus Arbites allowed the remaining enforcer-guards of the colony to regain control.
+
+The riot began shortly after the Feast of the Emperor's Ascension where a group of pious prisoners rallied the inmates and managed to take control of many facilities and their staff under the guise of protests for the little time they were given for the proper worship of the God-Emperor, a claim denied by the planet’s warden.
+
+After a short period in which negotiations were attempted, - Mostly to provide the hostage staff the opportunity to escape - the remaining enforcers and their former inmates have been locked in an armed struggle reminiscent of Imperial Guard operations, fighting for warehouses and blockhouses for supplies and control of the otherwise empty plains of the Penal World.
+
+This state of low-intensity conflict continued for a year, until the arrival of the Adeptus Arbites and several of their armored vehicles allowed the beleaguered enforcers to bring down the inmates’ fortifications and swiftly retake the world, killing many prisoners (and their hostages) in the process.
+
+At last, the warden of Altica reports that the Colony will reopen in a handful of weeks, alongside a surplus of space for new inmates and positions opened amongst its staff, after the sudden death of their previous holders.`
+            },
+          {
+                title: `Hold the Line at Kaelunds Rest`,
+                author: `bot_valley`,
+                type: `feature`,
+                content: `Our earlier report on the Raptors stand against Hive Fleet Leviathan can now be updated. Reinforcements from the 77th Vostroyan Firstborn arrived at Kaelund’s Rest three days ago, bringing with them forty heavy artillery pieces and the first reliable ammunition supply the garrison has seen in a fortnight.
+
+In the first coordinated barrage, the Vostroyan guns shattered a Tyranid advance of nearly ten thousand Termagants and Hormagaunts before it reached the outer walls. The Raptors followed with a counter deployment that killed two Hive Tyrants. Total Imperial casualties stand at six hundred, with four Astartes among the fallen.
+
+The Chapter Master has announced the line will hold, though augurs detect a larger swarm gathering beyond the Dreskan asteroid belt. The next assault is expected within the week.`
+            },
+          {
+                title: `Nexus Burns`,
+                author: `zeeenz`,
+                type: `feature`,
+                content: `It is with both in puzzled and saddened hearts that we inform the wider imperium of the travesty which is occurring on Nexus. On the early morning of Hardows Eve, six Terran days ago, a blaze was seen in the northern hemisphere of the planet. Many of the Administratum believed the natural ocean between the northern wilds and cities would play a fundamental and major effect in stopping the fire, however this was not the case. The fire somehow spread across the oceans and have subsequently burned down six of the eight hive cities with no survivors. The local militarum forces have been unable to stop the fire or figure out how or what caused it. Local inquisition forces have been dispatched in the hope of quelling the fire and figuring out what caused it before the last city falls.`
+            }
+        ];
+
+        function renderNewspaper() {
+        const container = document.getElementById('main-content');
+        container.innerHTML = '';
+
+        issueData.forEach(story => {
+            const article = document.createElement('article');
+            
+            // USE THE VARIABLE: If rowSpan exists, use it. Otherwise, default to 1.
+            const spanClass = story.rowSpan ? `span-v-${story.rowSpan}` : '';
+            article.className = `story ${story.type} ${spanClass}`;
+
+            const len = story.title.length;
+            let hSize;
+            if (story.type === 'feature') hSize = len > 25 ? '38px' : '52px';
+            else if (story.type === 'mid') hSize = len > 20 ? '28px' : '38px';
+            else hSize = '24px';
+
+            const paragraphs = story.content.split(/\n+/).filter(p => p.trim() !== '');
+            const formattedContent = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+
+            article.innerHTML = `
+                <h2 style="font-size: ${hSize}">${story.title}</h2>
+                <span class="byline">From: ${story.author}</span>
+                <div class="content">
+                    ${story.image ? `<figure class="article-image"><img src="${story.image}"></figure>` : ''}
+                    ${formattedContent}
+                </div>
+            `;
+            container.appendChild(article);
+        });
+
+        applyOrkJitter();
+    }
+
+        function applyOrkJitter() {
+            document.querySelectorAll('.ork-writing').forEach(block => {
+                const words = block.innerText.split(/\s+/);
+                block.innerHTML = words.map(word => {
+                    const rot = (Math.random() * 6 - 3).toFixed(2);
+                    return `<span style="display:inline-block; transform:rotate(${rot}deg); margin-right:5px;">${word}</span>`;
+                }).join('');
+            });
+        }
+
+        function downloadNewspaper() {
+            const btn = document.getElementById('download-btn');
+            const paper = document.querySelector('.parchment');
+            btn.style.display = 'none';
+
+            html2canvas(paper, {
+                backgroundColor: "#080808",
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Imperial-Times.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.style.display = 'block';
+            });
+        }
+
+        window.onload = renderNewspaper;
+    </script>
+</body>
+</html>
