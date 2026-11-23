@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Times - Administratum Archive</title>
+    <link rel="stylesheet" href="news3.css">
+</head>
+<body>
+
+    <div class="parchment">
+        <header class="masthead">
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+    <h1>THE IMPERIAL TIMES</h1>
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+</header>
+
+        <div class="data-bar">
+            <span>Cyber-dalmations</span>
+            <span>Issue #101</span>
+        </div>
+
+        <main class="news-grid" id="main-content"></main>
+    </div>
+
+    <button id="download-btn" onclick="downloadNewspaper()">
+        Archive for Administratum
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        /**
+         * type: 'feature' (3 col), 'mid' (2 col), 'standard' (1 col), 'sidebar' (box)
+                title: `TITLE`,
+                author: `name`,
+                type: `see above`,
+                image: `link`,
+                caption: `cap`,
+                content: `blah`
+         */
+        const issueData = [
+                                  {
+                title: `RED WINGS REBOUND, BEAT FIRSTBORN 3–2!`,
+                author: `akatoad`,
+                type: `feature`,
+                content: `The Detreson Red Wings returned to winning form last night, defeating the visiting Vostroyan Firstborn 3–2 in a tightly contested affair that saw the home side overcome an early deficit and withstand a furious late assault.
+
+Coming off their first defeat of the season against the Mordian Iron Guard, the Wings faced another formidable opponent in the Firstborn, a club whose traditions stretch back generations and whose veteran-heavy roster has earned a reputation for patient, methodical hockey.
+
+Vostroya struck first just six minutes into the opening period. Firstborn captain Aleksandr Voronin intercepted an ambitious Detreson pass at center ice, leading a two-on-one rush that ended with winger Dmitri Sokolov beating goaltender Mikhail Voss high on the glove side.
+
+Detreson responded midway through the period when defenseman Niklas Lindstrom threaded a pass through traffic to Lukas Veyr, who snapped the puck past the Vostroyan netminder to level the score.
+
+The second period proved a defensive struggle. Vostroya's veteran defenders repeatedly frustrated Detreson's forwards, while Voss was called upon to make several difficult saves. The deadlock finally broke with four minutes remaining when Sergei Volkov capitalized on a loose puck in the slot, giving Detreson a 2–1 advantage heading into the final intermission.
+
+Vostroya refused to yield. Seven minutes into the third, a sustained offensive possession culminated in a powerful slapshot from Firstborn defenseman Konstantin Belov, tying the contest at two goals apiece.
+
+With the game seemingly destined for overtime, Wings captain Viktor Halbrecht delivered.
+
+With just 1:43 remaining, Halbrecht won a crucial offensive-zone faceoff, allowing Detreson to establish possession. A quick exchange between Pavel Datsin and Henrik Zetter drew the Vostroyan defense toward the boards, leaving Halbrecht momentarily unmarked in the high slot. Zetter found his captain with a perfectly weighted pass, and Halbrecht fired a wrist shot just beneath the crossbar.
+
+The crowd erupted as Detreson reclaimed the lead.
+
+Vostroya pulled its goaltender for the final minute, but the Wings' defense held firm. Lindstrom blocked two shots in the closing seconds before clearing the puck down the ice as the final horn sounded.`
+            },
+            {
+                title: `No, Your Neighbor Is Not An Ork`,
+                author: `altonascends`,
+                type: `sidebar`,
+                rowSpan: 2,
+                content: `To the valiant Moroscytian Infantry Regiments no.122 - no.3,500,000. We are eternally grateful for your works agains the vile xenos scum and your then kind decision to put down rots on this world “so that our folly might never again be repeated” it is truly the most righteous and high-minded thing which you have done for us, however We, Are, Not, Secretly, Orks. 
+
+We understand that the war for this world against the dreaded “Sneak-Boss Git-Stabba” and his treacherous Kommandos, who did engage in that most perfidious tactic of disguising themselves as barrels, ceiling fans, crates, landmines, lampposts, Basilisk artillery shells, and in one highly unusual case, A Sister of Battle Covenant. That such a thing could cause a respectable level of paranoia is understood but We Are Not Orks. You can tell this by the fact that we are much smaller than an Ork, we are not green, a majority of us can read or write (some being able to do both), and we do not want you dead. If you continue wasting Arbites resources reporting possible Ork Kommando cells and calling in fire support on your position, this may change. 
+
+Be advised, this posting serves as a Form 77 C G TT 99 Eighty Five-BSDT alerting local guard residents that false reports can now be met with Commissariat Discipline. Thank you for your Attention in these trying times.`
+            },
+          {
+                title: `LEVIATHANS SECOND COMPANY ERADICATES HOUSE LODDY AND HOUSE BELLUM FORCES`,
+                author: ``,
+                type: `mid`,
+                content: `The Leviathans Second Company, stationed on Chacalus, has eradicated House Loddy's and House Bellum's forces on Chacalus during their siege of Corvus City. Ultimately Chapter Master Patricus Dives has declared that House Loddy and House Bellum are to be forced into a treaty for one hundred years, not of peace but of complete expulsion from Corvus City.
+
+The treaty details that House Loddy and House Bellum will be forced to completely withdraw from Corvus City in every single asset, be it spies, crates, goods, manpower, or the most simple of things which has a long list that would take up the entirety of the paper. Effectively, the plan is to eradicate their influence as well just like their forces were.
+
+The Inquisition, Ecclessiarchy and Administratum has publically stated that they'd prefer that House Loddy and Bellum be publically declared heretics and traitors against the Imperium but Patricus Dives has said that he will not allow such a fate upon them for a squabble like this. It was politics, not heresy.
+
+The result of this entire conflict is Corvus City is now in the hands of the Leviathans Chapter, and they shall be treated as Chapter Serfs of the Leviathans and then also become the main manpower for their Auxilia. The House of Ignatia has mentioned that they did not agree to this in their dealings with the Leviathans, but alas they cannot do anything.`
+            },
+            {
+                title: `The Ground Is Ours`,
+                author: `nyxgrid`,
+                type: `mid`,
+                content: `By midday the Ultramarines had reached the ridge overlooking the T'au command post. Beyond it, the xenos were digging in, and Ethereal banners hung limp in the smoke above a cluster of Devilfish and shield drones.
+
+The Captain crouched at the crest, scanning the position through his helm lenses. Behind him, the PDF were coming up the road in ragged columns, led by the old colonel, who had refused to stay on the wall.
+
+"Colonel" the Captain said without turning. "Your men hold the road. Do not advance past the trenches."
+
+"And if they break?"
+
+"They will not. They have seen what comes next."
+
+He gave the signal. Valerian together with his squad struck the left, the third squad to the right, and the T'au line buckled between them. Battlesuits rose to meet the charge, but the Marines were already inside their guns. Bolters hammered, blades flashed, and the shield drones popped like cheap lumen globes.`
+            },
+          {
+                title: `Vorrun Gate Answers`,
+                author: `bot_valley`,
+                type: `feature`,
+                content: `Vox contact with Vorrun Gate was restored yesterday after nine days of silence. The cause was not atmospheric interference. A Genestealer brood had infiltrated the lower monastery through the old tunnels, and the 14th Cadian Shock spent a week purging it room by room, with Sister Superior Ilvane Roches Sororitas leading the cleansing of the crypts.
+
+The Catachan relief column, long feared lost, arrived on the sixth day and fought its way through the pass to reach the walls. The 22nd Catachan lost ninety one troopers in the approach. The garrison lost two hundred and six, including Colonel Piotr Vashenko, who was killed holding the stairwell with a flamer and a combat knife.
+
+The Ordo Xenos has since arrived at the Gate. Questions about how a brood reached the monastery undetected will not be answered publicly.`
+            },
+          {
+                title: `Battle for Blaim Mountain Over, Cadian 2998th Recalled`,
+                author: `advictorian6505`,
+                type: `feature`,
+                content: `The uprising at Blaim Mountain has been suppressed after weeks of hard-fought skirmishes and a concerted assault on the former Miners Guild barracks in a battle that has claimed thousands of Enforcers and Guardsmen of the Cadian 2998th, alongside the entirety of the Miners Guild.
+
+The uprising began after a failed attempt to break a strike caused after a reduction in wages and evictions to non-compliant workers and their families, sparking a series of battles around the barracks and the surrounding roads, in which the miners armed with improvised and surplus weapons fought off a mixed force of the Miners Guild’s security and local Enforcers, killing several dozens and taking their equipment.
+
+Following the initial engagements, the strikers and Enforcers fought across the mines, roads and nearby town as the miners took ground and arms from the Enforcers, managing to hold on for several months.
+
+At the end, the Cadian 2998th Shock Regiment arrived from off-world to break the strike for the Imperium’s benefit, commencing an assault on Blaim Mountain; a position that controlled much of the nearby region. For weeks, the miners and Cadians bled over the position and by the time Blaim Mountain was captured, much of the Miners Guild lay dead on the mountain.
+
+Now, the Cadian 2998th is recalled and the Miners Guild has begun to reform; with many positions open, salaries and housing for both workers and families.`
+            },
+          {
+                title: `Slingshot-derby returns to the Imperium`,
+                author: `zeeenz`,
+                type: `feature`,
+                content: `After many years of the competition being outlawed for the reckless damage done to mainways of the Imperium and their starbases, within certain sectors and routes the act of slingshot-derbying have been reinstated. This tourney follows an ancient rite and act from the ol’Terra days, where pre-warp capable vessels slingshot themselves around systems via gravitational wells of stars, moons and planets. Many races are defined by the vessels themselves, but, more importantly, the calculators on board who help the navigators work out the most optimum routes to slingshot themselves around the stars. This derby however is dedicated to the old Heroes of the Imperium, who, by rumours alone were stated to use the same technique the racers do today to escape the Daemons of the Heresy and forewarn the wider Imperium of their treachery. This race therefore is dedicated to them, and, the faithful of the Imperium. The race fully commences in six Terra rotations, places your bets on the below teams on who will win:
+
+‘The Emperor’s Gravitational Disappointments’
+‘The Adeptus Acceleratum’
+‘The Holy Handbrake doesn’t work’
+‘The Blessed Gravitation Drives’
+‘The Omnissiah’s blessed Pinballs’`
+            },
+          {
+                title: `Honor Roll`,
+                author: `end_of_a_leg`,
+                type: `feature`,
+                content: `The Astra Militarum wishes to publish an honor roll for select troopers and officers, detailing their brave actions and the honors they were awarded.
+
+Private Skennek, 3rd Etraxi Fusiliers. Awarded the Laurels of Purity for surviving three attacks by warp fire from a chaos witch while bayoneting same. Award given posthumously.
+
+Private Valentus, 19th Gannock Yeomen. Awarded the Star of Fidelity for obeying an order to attack a traitor knight with a rocket launcher at the cost of his own life. Award given posthumously.
+
+Private Wren, 33rd Hanzean Horse guards. Awarded the Survivalist Commendation for surviving wounds to the ankle, hip, and shoulder from a heavy bolter while leading the charge on said weapon emplacement. Award given prior to recipient dying of his wounds.
+
+Private 331144, 76th Krieg Grenadiers. Awarded Bastion Honors for clearing an enemy weapon emplacement with grenades and bayonet. Award given posthumously.
+
+Sergeant Innes, 8th Brimlock Dragoons. Awarded the Medallion Resolute for raising the banner of the Astra Militarum and rallying his company into a gap in the line. Award given posthumously.
+
+Sergeant Borovi, 32nd Tallarn Light Armored. Awarded the Recon Star for using his STeG-4 as a mobile vox post to report enemy movements. Award given posthumously.
+
+Lieutenant Dann, Catachan 52nd light infantry. Awarded Merit of the Strategium for directing artillery fire onto his own position after it had been overrun. Award given while the lieutenant recovered in a field hospital.
+
+Captain Guthrie, Phantine 28th skyborne. Awarded the Lord Commander's Sigilum for dispatching an entire heretic kill team. Award given in field.
+
+Colonel Haskins, 66th Roane Deepers. Awarded Oculus Laureate for leading his regiment in the face of enemy action to capture a city held by the archenemy with no support. Award given after execution on suspicion of treachery. Posthumous trial cleared his record of any misconduct.`
+            }
+        ];
+
+        function renderNewspaper() {
+        const container = document.getElementById('main-content');
+        container.innerHTML = '';
+
+        issueData.forEach(story => {
+            const article = document.createElement('article');
+            
+            // USE THE VARIABLE: If rowSpan exists, use it. Otherwise, default to 1.
+            const spanClass = story.rowSpan ? `span-v-${story.rowSpan}` : '';
+            article.className = `story ${story.type} ${spanClass}`;
+
+            const len = story.title.length;
+            let hSize;
+            if (story.type === 'feature') hSize = len > 25 ? '38px' : '52px';
+            else if (story.type === 'mid') hSize = len > 20 ? '28px' : '38px';
+            else hSize = '24px';
+
+            const paragraphs = story.content.split(/\n+/).filter(p => p.trim() !== '');
+            const formattedContent = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+
+            article.innerHTML = `
+                <h2 style="font-size: ${hSize}">${story.title}</h2>
+                <span class="byline">From: ${story.author}</span>
+                <div class="content">
+                    ${story.image ? `<figure class="article-image"><img src="${story.image}"></figure>` : ''}
+                    ${formattedContent}
+                </div>
+            `;
+            container.appendChild(article);
+        });
+
+        applyOrkJitter();
+    }
+
+        function applyOrkJitter() {
+            document.querySelectorAll('.ork-writing').forEach(block => {
+                const words = block.innerText.split(/\s+/);
+                block.innerHTML = words.map(word => {
+                    const rot = (Math.random() * 6 - 3).toFixed(2);
+                    return `<span style="display:inline-block; transform:rotate(${rot}deg); margin-right:5px;">${word}</span>`;
+                }).join('');
+            });
+        }
+
+        function downloadNewspaper() {
+            const btn = document.getElementById('download-btn');
+            const paper = document.querySelector('.parchment');
+            btn.style.display = 'none';
+
+            html2canvas(paper, {
+                backgroundColor: "#080808",
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Imperial-Times.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.style.display = 'block';
+            });
+        }
+
+        window.onload = renderNewspaper;
+    </script>
+</body>
+</html>
