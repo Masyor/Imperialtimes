@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Times - Administratum Archive</title>
+    <link rel="stylesheet" href="news3.css">
+</head>
+<body>
+
+    <div class="parchment">
+        <header class="masthead">
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+    <h1>THE IMPERIAL TIMES</h1>
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+</header>
+
+        <div class="data-bar">
+            <span>I don't know what to write here and it's almost midnight so brain=not work</span>
+            <span>Issue #102</span>
+        </div>
+
+        <main class="news-grid" id="main-content"></main>
+    </div>
+
+    <button id="download-btn" onclick="downloadNewspaper()">
+        Archive for Administratum
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        /**
+         * type: 'feature' (3 col), 'mid' (2 col), 'standard' (1 col), 'sidebar' (box)
+                title: `TITLE`,
+                author: `name`,
+                type: `see above`,
+                image: `link`,
+                caption: `cap`,
+                content: `blah`
+         */
+        const issueData = [
+                                  {
+                title: `LAMIA PRIME UPDATE`,
+                author: `mourhurst`,
+                type: `feature`,
+                content: `The ongoing war for Lamia Prime has taken another dangerous turn following a 3 hour coup staged by elements of the PDF against the planetary governor. The incident, followed after an order from Governor Czarso Lotoki directed newly promoted PDF Field Marshal Vasili Dimichenko to launch an all out offensive against the Archenemy’s defensive line. The order was met with immediate opposition from the PDF high command.
+
+For readers unfamiliar with the situation, the controversy is not that the governor ordered an offensive against the enemies of the Imperium. Such an operation would ordinarily be welcomed by the population, particularly after months of occupation, atrocities, and the arrival of the Ork menace. The problem, as numerous military officers have since pointed out, is that the PDF simply does not possess the supplies necessary to conduct such an operation. The planetary forces and Imperial Guard elements present are already stretched dangerously thin. Supply convoys have suffered repeated attacks from both Chaos raiders and the increasingly numerous Ork warbands operating across the planet. The greenskins have spent months collecting wreckage from ambushed Imperial convoys and fallen Roks, using the salvaged materials to construct crude vehicles.
+
+With this context in mind, Field Marshal Dimichenko was ordered to launch an offensive that would require not only the capture of enemy positions but also the ability to withstand the inevitable counterattack. Several PDF officers reportedly argued that even a successful assault would leave their formations exposed, undersupplied, and incapable of holding the ground they had taken. The resulting confrontation escalated into an armed uprising within the PDF. Elements of the force moved against the governor, refusing to carry out the offensive order and demanding the removal of the planetary leadership.
+
+Details remain incomplete, but reports indicate that the PDF occupied administrative buildings, established roadblocks, and refused orders from officers still loyal to the governor. The situation threatened to spread beyond the adhoc capital as other formations were contacted and urged to join the mutiny. The intervention of Lord General Mikhail Voronov, the senior Imperial Guard authority on the planet, prevented the confrontation from developing into a prolonged civil conflict. Voronov reportedly intervened directly, making clear that the PDF’s grievances would be heard but that the chain of command could not be allowed to collapse. The Imperial Guard’s presence proved decisive in bringing the uprising to an end. No official casualty figures have been released.
+
+The controversy further damaged the reputation of the now former planetary governor, Czarso Lotoki. Whose had already attracted criticism for poor wartime leadership. Being the reason for the 13 battles of Hill 281. He was officially reported to have died of a heart attack after the Imperial Guard’s intervention. His death paved the way for his replacement, Kazimierz Zamoyski. Zamoyski, formerly the Minister of Energy, was rescued from Holst’s Drydocks by the Sisters of the Argent Shroud alongside many other Ministers that were kidnapped early in the war. His appointment has been viewed by some as an opportunity to restore civilian confidence in the planetary government. We can only pray that the war effort will end in an Imperial victory.
+
+The Emperor Protects.`
+            },
+            {
+                title: `Live Holo-Drama Cancelled after Corruption by Ruinous Powers`,
+                author: `advictorian6505`,
+                type: `sidebar`,
+                rowSpan: 3,
+                content: `The widely-acclaimed live holo-drama of Trumantius’ Life has been cancelled after one of show staff has been revealed to worship one of the Ruinous Powers of the Warp, causing great indignation amongst the public.
+
+Trumantius' Life began twenty years ago, as part of a great noble’s question on how long could one live in ignorance if he lived well in it. Taking one orphaned infant to a new world and building a holo-drama studio throughout its entirety, the show has been popular amongst the public for much of its time.
+
+Recently, it has been discovered by pious and observant viewers that certain elements and characters seem removed from Imperial life and are obnoxiously decorated or much interested in feeling rather than faith. After those observations, studio security has found several altars and refuges dedicated to the idol of pleasure and luxury, which has prompted the cancellation and lockdown on new episodes and the planet alike.
+
+It is theorized that this cult began with one member of the costume department, after they had passed the necessary checks for their application. As there is no way to determine if any of the Data-Crystals made thus far have become a corrupting influence, rumors have reached the offices of the Imperial Times that a recall order for these crystals may be placed upon the whole Imperium.`
+            },
+          {
+                title: `The Siege of Dolmarch`,
+                author: `bot_valley`,
+                type: `mid`,
+                content: `Three Plague Marine strike cruisers have emerged from the warp over the agri world of Dolmarch, trailing a cloud of spores visible from the surface. Planetary Defence Forces report that the first drop pods landed in the northern wheat belt, and that the crops there died within hours of landfall.
+
+The 19th Vostroyan Rifles, stationed in the capital of Dolmarch Prime, have been ordered north. The Navy's picket squadron, two frigates and a lone cruiser, has been ordered to hold the orbital approaches until the Rifles are in position. Rear Admiral Corvin Aldous has acknowledged that the order gives his ships little chance of survival.
+
+Dolmarch supplies grain to eleven neighbouring systems. The Administratum has reduced their tithe-reserves forecast by an undisclosed percentage, effective immediately.`
+            },
+            {
+                title: `Increase of weather related maladies`,
+                author: `lux3791`,
+                type: `mid`,
+                content: `Imperial Citizen! The Administratum notes an increase of weather related maladies and subsequent decreases in productivity. In conjunction with Militarum High Command, the Ecclesiarchy and the Ordo Hereticus of the Holy Inquisition, the weather is hereby declared DIABOLIS. 
+Any temperatures below acceptable levels as well as winds above sanctified speeds are to be immediately reported to local Mechanicus.
+
+Be Vigilant!
+If encountering any formations of physical weather phenomena, like snow, rain or water, the use of weaponry is sanctioned. Citizens are also to exercise due caution in preparation of their attire. `
+            },
+          {
+                title: `SANCTIONED JOKE OF THE MONTH.`,
+                author: `end_of_a_leg`,
+                type: `mid`,
+                content: `In a great display of charity and high spirits, the Ordo Redactus has revealed a joke from Terran antiquity. They wish to stress that they went to great effort to ensure that any themes which may be considered as objectionable by the major ordos of the holy inquisition, as well as any representatives from the Ecclesiarchy, the Administratum, or the Adeptus Mechanicus. Imperial citizens are reminded that telling this joke to an imperial official may result in heavy fines or being sentenced to a penal legion. They have heard this joke before you, and they can have you brought up on charges for wasting their valuable time. The joke is as follows.
+
+A person shall work no more than 40 hours per week unless paid extra for any time past the 40 hour mark. If a person is injured while at work, they shall be compensated for their injury. Workers may take time off due to sickness without incurring penalties. A boss may not retaliate against a worker for bringing violations of workplace safety to the attention of the Worker's Safety Oversight Board. Workers are to be paid a minimum wage upon which they may provide the essentials for a family consisting of two adults and two children.`
+            },
+          {
+                title: `Terran News`,
+                author: `orphanslayer28`,
+                type: `feature`,
+                content: `Imperial Palace Statement
+
+As Sanguinor Approaches the Imperial Palace wants to offer all Subjects of Our Great God Emperor a brief 2 Minute respite from their work to thank the God Emperor for the Sacrifice of His Greatest Son. 
+(Only those working between the 10th and 30th Layers have had work arrangements made, all other floors are not exempt from working hours, continue your duties to honor the God Emperor.)
+
+Petitioner City News
+
+City Officials release yet another year delay on Pilgrims entering the city after Ecclesiarchical backlash at letting too many peasants into their palaces.
+
+Administratum Announcement
+
+A missed ceramite shipment from the segmentum has led to a decrease in heat protective equipment for the forges, production is not expected to decline, be careful of your fingers.
+
+Neork News
+
+Noble Gone Missing
+
+Recently a Minor Nobles Son of Neork City, has gone missing after being assigned to a diplomatic mission to Mars.
+
+Some months after his assignment, Sigeric, 3rd Son of House Lichon, Neork City, went missing after a last noosphere message indicated his assignment to a Martian Convoy with unknown cargo or destination. His return was expected 2 Months ago but has yielded little result and no Communication. The family has posted 2 Thrones to any subjects with pertinent Information.
+
+Public Service Announcements
+
+60th Layer heating conduits down for the foreseeable future as the Noble Family in the area spent all of their thrones on extravagant parties.
+
+13th Layer Nobles abandon area on adventure to Mars, rations to be cut by ⅕ until further notice.
+
+Rare Beam of sunlight to hit Layer 32 for first time in 3 Millenia, more information to follow next week.`
+            },
+          {
+                title: `The Bells of the Hive`,
+                author: `nyxgrid`,
+                type: `feature`,
+                content: `At the centre, a Commander in crimson armour lifted off on roaring jets, firing down at the Captain. The Captain raised his pistol and fired once. The round struck the jet pack, and the Commander fell burning into the trench.
+
+The silence that followed was broken only by the PDF, who had begun to cheer.
+
+The wounded Sergeant stood over the fallen xenos, his bolter levelled. "Captain. It still lives."
+
+"Hold your fire." The Captain lowered his pistol. "A Commander knows where the next line is being drawn. Bind him."
+
+"And after?"
+
+"After, the Chapter's interrogators will have their questions."
+
+The Sergeant lowered his weapon. Valerian together with his squad hauled the Commander from the wreckage and bound him, his suit still smoking, his one working eye fixed on the blue armour around him. He said nothing. Above the ruined command post, the Ethereal banners came down one by one, torn from their poles by PDF hands.
+
+The old colonel climbed the ridge last, wheezing, his manoculars hanging from his neck. He stopped beside the Captain and looked out over the broken command post.
+
+"Thirty years" he said. "I never thought I would see this."
+
+"You held the wall" the Captain answered. "We only opened the gate."
+
+Far to the south, the Hive's great bells began to ring for the first time in weeks. The Captain slid his helm back on, and the lenses flared red against the dying light.
+
+"Third Squad, form up. The Hive is ours, but the war is not yet won."`
+            },
+          {
+                title: `Death on Whrach`,
+                author: `paradoxinteractive`,
+                type: `feature`,
+                content: `The ongoing war for Whrach II has entered a new campaign following the opening hostilities, which saw the Imperial Governor of Whrach declare independence and announce the formation of a new Whrachian state. This rebellion threatened to see three planets within the system fall from the hands of the God Emperor into the treacherous grasp of Senator Malum and his growing secessionist movement.
+
+The new campaign on Whrach headed by 5 krieg siege regiments and the Mordant Acid Dogs has seen the deployment of 3 Titans of Legio Hestatii, resulting in the complete destruction of the Morfien Line during third week of the campaign. However, this victory came at a considerable cost, with one Titan lost to an unknown weapon employed by the Whrach forces. In addition not long after the advance past the Morfien line multiple Krieg regiments have found their advance increasingly slowed by the grueling nature of the fighting. 
+
+In the city of Aachren, urban warfare has resulted in the ruin of both the lower and upper spires of the hive. Artillery has been fired from the lower levels into the upper spires, where the Whrach Guard have begun establishing defensive positions. The fighting has since devolved into a brutal struggle for control of the hive's vertical structure, with Imperial forces attempting to dislodge defenders entrenched above them while the Whrach continue to resist from the ruined heights.
+In the southern continent within the Tyfrian Waste Jungle, the Acid Dogs have become engaged in increasingly dangerous fighting against Whrachian militias within the region's poisonous jungles. The environment has proven particularly hostile to Imperial forces, with reports suggesting that two in every seven Guardsmen who enter the jungle eventually contract a condition known as Whrachian Blisters. The affliction is particularly lethal, often resulting in the collapse of the victim's airway and the immediate loss of function in their extremities, leaving those infected with little chance of survival.
+
+Despite these conditions, the Acid Dogs have made advances in Sector 24, where they successfully seized an underground facility previously occupied by Whrachian forces. Within the facility, Imperial troops discovered evidence that the militia had been preparing anti orbital weaponry intended to target and threaten vessels belonging to the Imperial Navy. The discovery has raised concerns over the extent of Whrachian military preparations and the potential threat their weapons could pose to Imperial operations in orbit. 
+
+It is in the hope of the Battlegroup commander to see the campaigns successful end in the Whrachian Seccession.`
+            },
+          {
+                title: `PSA: REPORT ALL 'ABANDONED' TECHNOLOGY TO MECHANICUS`,
+                author: `widder7827`,
+                type: `feature`,
+                content: `DO NOT TOUCH, STARE AT, LISTEN TO, OR EVEN FOCUS ON ANY ABANDONED TECHNOLOGY LEFT LYING ABOUT NO MATTER WHERE IT IS.
+
+If you have found abandoned technology in your area, report it immediately to your nearest Mechanicus Representative. You will then be legally obligated to fulfill a whole form called 'Discovery of Abandoned Technology - 3122-A5'
+
+This PSA has been made due to our attention being taken by the story of several men having picked up an irridated technological device of which caused radiation sickness and then death three weeks later. Again, DO NOT TOUCH ABANDONED TECHNOLOGY, immediately report it to your nearest Mechanicus Representative.
+
+Q1: "What if there is no Mechanicus presence in my area?"
+A1: Destroy the technological device in a calm manner.
+
+Q1a: "What if the device cannot easily be destroyed?"
+A1a: Then get in contact with any Mechanicus presence on your world, if there is no Mechanicus presence on the world, submit a report to your Administratum Representative so he/she may relay it to the respective authorities.
+
+Q1b: "What if destroying the device would result in our own deaths?"
+A1b: You have served the Emperor well then.
+
+Q2: "What should I do if this technological device is moved or activated while I am submitting my report?"
+A2: If you have found that the technological device has been moved or activated during your journey to submit the report, ensure that you have filled [DESCRIPTION OF TECHNOLOGICAL DEVICE] and the (optional) [PERSONAL ARMS AND ARMOR] section of the 'Discovery of Abandoned Technology - 3122-A5' form. You will most likely be sent to go hunting with the Mechanicus.
+
+Q2a: "What if I do not own a weapon to engage in this hunt?"
+A2a: You will be provided with a weapon by the Munitorum.
+
+THE EMPEROR PROTECTS `
+            }
+        ];
+
+        function renderNewspaper() {
+        const container = document.getElementById('main-content');
+        container.innerHTML = '';
+
+        issueData.forEach(story => {
+            const article = document.createElement('article');
+            
+            // USE THE VARIABLE: If rowSpan exists, use it. Otherwise, default to 1.
+            const spanClass = story.rowSpan ? `span-v-${story.rowSpan}` : '';
+            article.className = `story ${story.type} ${spanClass}`;
+
+            const len = story.title.length;
+            let hSize;
+            if (story.type === 'feature') hSize = len > 25 ? '38px' : '52px';
+            else if (story.type === 'mid') hSize = len > 20 ? '28px' : '38px';
+            else hSize = '24px';
+
+            const paragraphs = story.content.split(/\n+/).filter(p => p.trim() !== '');
+            const formattedContent = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+
+            article.innerHTML = `
+                <h2 style="font-size: ${hSize}">${story.title}</h2>
+                <span class="byline">From: ${story.author}</span>
+                <div class="content">
+                    ${story.image ? `<figure class="article-image"><img src="${story.image}"></figure>` : ''}
+                    ${formattedContent}
+                </div>
+            `;
+            container.appendChild(article);
+        });
+
+        applyOrkJitter();
+    }
+
+        function applyOrkJitter() {
+            document.querySelectorAll('.ork-writing').forEach(block => {
+                const words = block.innerText.split(/\s+/);
+                block.innerHTML = words.map(word => {
+                    const rot = (Math.random() * 6 - 3).toFixed(2);
+                    return `<span style="display:inline-block; transform:rotate(${rot}deg); margin-right:5px;">${word}</span>`;
+                }).join('');
+            });
+        }
+
+        function downloadNewspaper() {
+            const btn = document.getElementById('download-btn');
+            const paper = document.querySelector('.parchment');
+            btn.style.display = 'none';
+
+            html2canvas(paper, {
+                backgroundColor: "#080808",
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Imperial-Times.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.style.display = 'block';
+            });
+        }
+
+        window.onload = renderNewspaper;
+    </script>
+</body>
+</html>
