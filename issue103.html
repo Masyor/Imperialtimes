@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Times - Administratum Archive</title>
+    <link rel="stylesheet" href="news3.css">
+</head>
+<body>
+
+    <div class="parchment">
+        <header class="masthead">
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+    <h1>THE IMPERIAL TIMES</h1>
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+</header>
+
+        <div class="data-bar">
+            <span>Dawn of war 4 keeps crashing :(</span>
+            <span>Issue #103</span>
+        </div>
+
+        <main class="news-grid" id="main-content"></main>
+    </div>
+
+    <button id="download-btn" onclick="downloadNewspaper()">
+        Archive for Administratum
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        /**
+         * type: 'feature' (3 col), 'mid' (2 col), 'standard' (1 col), 'sidebar' (box)
+                title: `TITLE`,
+                author: `name`,
+                type: `see above`,
+                image: `link`,
+                caption: `cap`,
+                content: `blah`
+         */
+        const issueData = [
+                                  {
+                title: `Renowned Chiurgeon Discovered as Fake After Decade in Naval Service`,
+                author: `advictorian6505`,
+                type: `feature`,
+                content: `The Chiurgeon responsible for the Miracle in the Imperial Navy light cruiser Emperor's Eyes has been recently outed as an impostor after the Oficio Medicae attempted to award him for their efforts in saving the Emperor’s subjects even through a battle.
+
+The individual had managed to sneak aboard the Emperor’s Eyes in the planet of Fernandius II under the pretense of being assigned to the ship by the Oficio Medicae, an excuse that the much-overworked Chief Chiurgeon accepted. Interviews with the crew report that the false chiurgeon seemed like a spirit, chittering about and assisting in minor maladities, but serving more to guide patients to the other medical staff. 
+
+Several months into the ruse, the Emperor's Eyes was called upon to hunt down a squadron of pirates, mostly in destroyers. Though the battle was without much of note, the Emperor's Eyes suffered several impacts in which much of the medical staff was killed or gravely wounded. The impostor, forced to act in his supposed role, organized several crewmen to bring the wounded to his operating room and act as his assistants in both surgery and treating minor wounds. 
+
+Without help other than the former Chief Chiurgeon’s tome on medical interventions and several dramatized holoflicks, the individual managed to save dozens of lives directly, and hundreds through his guidance to the impromptu medical staff.
+
+Upon hearing of his exploits, the captain forwarded a letter of thanks to the Oficio Medicae and a recommendation for an award. Years later, the letter had arrived and the Oficio’s records - Stretching to the Age of Betrayal - were scoured for this one man, who didn't exist.
+ 
+With his identity discovered as false, the impostor was placed under supervision, though due being the ship’s Chief Chiurgeon, he continued to work in the Emperor's Eyes. Despite that the Oficio Medicae has requested the false chiurgeon to be handed over for execution, the Lord-Captain of the vessel has the final say on this man’s life.`
+            },
+            {
+                title: `HERETIC WRETCH SURRENDERS`,
+                author: `_.mirror_rorrim._`,
+                type: `sidebar`,
+                rowSpan: 3,
+                content: `The Palymos System can rest easy today, knowing [REDACTED]'s reign of terror has come to an end. The Imperial Guard, the Hammer of the Emperor has crushed any feeble resistance that dared, with minimal casualties taken (One regiment reported a mere 60% casualty rate). The Imperial Guard stormed his base of operations in Hive Rylgo, surrounding the city and beginning their work in crushing the heresy that lurked within.
+
+When the wretch found his pathetic revolt crumbling, he locked himself away in a fortress, built in the deepest bowels of Hive Rylgos' underhive. The fortress, built by Imperial hands and perverted by [REDACTED]'s corruption, would fall - though not by any means of breaking it open. As the fortress was utterly surrounded, with no hope of escape, Imperial Guard commanders hatched an ingenious strategy: Operation Nifty Bundle was devised. While storming the fortress was considered, the cost of the potential damage to the structure was deemed too great. Instead, the heretic would be rooted out by humiliation - great vox-hailers would be set up around the fortress, and would play sanctioned hymns to lure the wretch out. Soon, the heretic would have enough, his men exhausted from 4 months of nonstop blessed tunes. Last night, he would surrender unconditionally to Imperial authority.
+
+[REDACTED] began his wretched excuse of a rebellion 10 Terran years ago. Formerly a [REDACTED], he turned his back on the God-Emperor, and swore fealty to the hated Archenemy. Let this be a reminder that anyone can be a traitor. If you have suspicions of heresy, remember to report your findings to your local enforcement agency, or if possible, your nearest Adeptus Arbites precinct.
+
+[REDACTED] has since been arrested and has been found guilty of his crimes of heresy and high treason against the Imperium of Man. The Palymos System is hosting his execution live tomorrow at 1900 Standard Terran, on all vid-feed channels.`
+            },
+          {
+                title: `House Du Sol Seeks to Form Relations`,
+                author: `sirdb78`,
+                type: `mid`,
+                content: `The Noble House Du Sol, whose current heir is in line to inherit the most glorious warrant of trade, hereby seeks to form relations with any interested parties. They are formally invited not only to send communications to House Du Sol but also to visit their ship, the Aurora Regalis, for in-person meetings. 
+
+In addition to seeking to form relations, House Du Sol also seeks to increase the number of men and women who devote their lives to serving not only the Imperium but the Noble House Du Sol against any threat, be it xeno, daemon, or traitor.
+
+Finally, the Noble House Du Sol seeks to offer any person(s) who are seeking not only to learn under a noble house but to become a ward of House Du Sol not only some of the best tutelage the Imperium can offer but also to be taken across all of the Imperium wherever they are needed most to combat threats to the Imperium.`
+            },
+            {
+                title: `The Scraplands of Locus Vastatio 426`,
+                author: `paradoxinteractive`,
+                type: `mid`,
+                content: `It is widely observed by the Mechanicus that Vastatio is a land of death. Billions of tonnes of wreckage from the countless warships that litter its surface, ranging from humble corvettes to unknown vessels that dwarf even the largest Grand Cruisers, have created a landscape as treacherous as it is vast. The scraplands are a hostile environment, where even the terrain itself seems intent on consuming those who dare to traverse it.
+
+The battles fought across this world have proven exceptionally costly. More than 30% of the forces originally dispatched to reclaim Vastatio have already been expended in the brutal urban warfare that has come to define the campaign. Reports suggest that the enemy may be employing Abominable Intelligence to maintain such a considerable tactical advantage despite its relatively limited numbers. This possibility remains a significant concern for the overall strategic calculations of the reclamation effort.
+
+Yet the followers of the Omnissiah does not concern themselves with the dangers of the flesh, nor do we turn away from a world simply because it demands sacrifice. The will of the Omnissiah calls upon all the faithful who remain available to answer. All are summoned to Locus Vastatio 426, that they may bring the blessed works of the Omnissiah to this land of death and restore what has been lost to the scraplands.`
+            },
+          {
+                title: `What the Prisoner Knew`,
+                author: ``,
+                type: `mid`,
+                content: `Night fell over the Hive, and the bells fell silent. In the shadow of the ruined command post, the captured Commander sat bound to a pole, his crimson armour stripped to bare plates, his one good eye following every movement in the camp. The Captain came alone, helm beneath his arm. The old colonel followed a few steps behind, a lasgun slung over his shoulder.
+
+"He will not speak. Not a word since the trench." Valerian said, standing guard.
+
+"He will." The Captain crouched until their eyes met. "Your fleet did not come this far for one Hive. Where is the next line?" The Commander's lips curled. He spoke in halting Gothic, each word dragged out like a blade from a wound. "You hold a gate. We hold the sky."
+
+Far beyond the clouds, a point of light flared and died. Then another. Then a dozen. The old colonel lowered his lasgun. "Emperor's mercy. Those are not stars."
+
+The Captain stood slowly and slid his helm back on. "Valerian. Vox the Chapter. Tell them the war has only begun."`
+            },
+          {
+                title: `FRONTIER WORLDS UNDERGOING RECLAMATION AMID CONTINUED HERETIC RESISTANCE`,
+                author: `thearchivist2444`,
+                type: `feature`,
+                content: `Imperial High Command has reaffirmed its commitment to the continued pacification of the Hulonia System, where Imperial forces remain engaged in a series of operations to restore order and reclaim territories lost to heretical scum. Reports from the Dawnsidecot Theatre indicate that Imperial formations have made steady progress in securing strategic installations and disrupting enemy supply networks, though resistance remains fierce across several contested regions. Citizens are reminded that all reports of suspected sedition, mutation, or unsanctioned activity are to be submitted to the nearest authorized Imperial representative without delay.
+
+Meanwhile, the Departmento Munitorum has issued a renewed call for vigilance across the frontier worlds bordering the Hulonia System, warning that the enemy's influence may persist and to be wary. The Emperor's servants continue their work without hesitation, and the faithful are urged to maintain their resolve. The Imperium endures. The Emperor protects.`
+            },
+          {
+                title: `Festival Concludes`,
+                author: `end_of_a_leg`,
+                type: `feature`,
+                content: `The festival of the first harvest has concluded on Delphius Phi, bringing an end to planetwide celebrations. The annual memorial for the guardsmen fallen in the defense of the imperium was a solemn, week long affair which brought out many families who had lost fathers, sons, and brothers in defense of the glorious imperium.
+
+This was followed by the Craftsman's festival. Tradesmen who practice traditional crafts which do not fall under the purview of the Adeptus Mechanicus were encouraged to show off their wares. These included items like traditional leather wallets, hand forged iron knives, and home brewed alcohol. Food vendors were out in numbers as well, preparing the crowds for the feast of the first harvest.
+
+The feast week came with much anticipation. The first harvest parade recreated scenes from the planet's first settlement, the struggles during the great heresy, and finally the progress which led them to where they are now. During this week, the traditional feast of the first harvest allowed families to reunite as the traditional meal was served for all at the governor's palace.
+
+The final week was the week of festivals. This year, a blood bowl match between the Delphius Aquillas and the Tallarn Groxxers led to a stunning last minute victory by the home team. The celebration was finally closed off by a performance from the Valhallan rock band "Tread" who performed a concert on top of a full sized replica of a Baneblade heavy tank. Pyrotechnics from the main gun lit up the sky for miles. After the concert, one of the band members was seen running the "hero's road" which is both the title to one of their songs, and a running path that was used by a well known war hero.
+
+That's all for now from the Republis sector. `
+            },
+          {
+                title: `The Tallarn Return to Corvanta`,
+                author: `bot_valley`,
+                type: `feature`,
+                content: `The 31st Tallarn Armoured has retaken the Karsten Spillway and pushed on into the central spires, with Colonel Sahaan's replacement, Colonel Beda Nurikan, leading the advance. The Tallarn have reached the Ork forges and destroyed a second Gargant before it left the assembly bay.
+
+Warboss Gorzug Skullbasha was killed in the Spillway by a Vindicare assassin operating on Inquisitorial authority. The Ork warband has fractured into at least six rival factions, which are now fighting each other as readily as the Guard. The Munitorum estimates the remaining greenskins at fifteen thousand.
+
+Corvanta's central spires remain sealed, and the Ecclesiarchy has begun burying the dead of the Spillway in a mass grave beneath the Karsten Overpass.`
+            },
+          {
+                title: `What constitutes rightful resistance?`,
+                author: `lux3791`,
+                type: `feature`,
+                content: `Every imperial citizen knows, that vigilance against the heretic, the xenos and the mutant are is one of the highest duties. Yet at the same time so is loyalty towards rightful authority. It can therefore be a seed for doubt when the believe in the heretical nature of ones orders meets the ingrained feelings of loyalty and duty.
+
+Therefore it raises the question "When does resistance become righteous?"
+Many adepts and scholars in imperial history have tried to answer this question, yet their wisdom is lost to the common man. Is it ones own conscience that is to be taken as source of action? Is it a public opinion? When is violence an affront against the Lex and when a sanctioned duty?
+
+Answers to these question always have their supporter and deniers. Ones own conscience is fallible, the public opinion needs something to start it and violence always begets the question of effect, even in cases where it is supposedly a sanctioned duty.
+
+In the end the common people have only one to answer their question: The God-Emperor. Be vigilant and faith will show you the signs to discern between heresy and righteousness.
+The Emperor protects.`
+            }
+        ];
+
+        function renderNewspaper() {
+        const container = document.getElementById('main-content');
+        container.innerHTML = '';
+
+        issueData.forEach(story => {
+            const article = document.createElement('article');
+            
+            // USE THE VARIABLE: If rowSpan exists, use it. Otherwise, default to 1.
+            const spanClass = story.rowSpan ? `span-v-${story.rowSpan}` : '';
+            article.className = `story ${story.type} ${spanClass}`;
+
+            const len = story.title.length;
+            let hSize;
+            if (story.type === 'feature') hSize = len > 25 ? '38px' : '52px';
+            else if (story.type === 'mid') hSize = len > 20 ? '28px' : '38px';
+            else hSize = '24px';
+
+            const paragraphs = story.content.split(/\n+/).filter(p => p.trim() !== '');
+            const formattedContent = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+
+            article.innerHTML = `
+                <h2 style="font-size: ${hSize}">${story.title}</h2>
+                <span class="byline">From: ${story.author}</span>
+                <div class="content">
+                    ${story.image ? `<figure class="article-image"><img src="${story.image}"></figure>` : ''}
+                    ${formattedContent}
+                </div>
+            `;
+            container.appendChild(article);
+        });
+
+        applyOrkJitter();
+    }
+
+        function applyOrkJitter() {
+            document.querySelectorAll('.ork-writing').forEach(block => {
+                const words = block.innerText.split(/\s+/);
+                block.innerHTML = words.map(word => {
+                    const rot = (Math.random() * 6 - 3).toFixed(2);
+                    return `<span style="display:inline-block; transform:rotate(${rot}deg); margin-right:5px;">${word}</span>`;
+                }).join('');
+            });
+        }
+
+        function downloadNewspaper() {
+            const btn = document.getElementById('download-btn');
+            const paper = document.querySelector('.parchment');
+            btn.style.display = 'none';
+
+            html2canvas(paper, {
+                backgroundColor: "#080808",
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Imperial-Times.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.style.display = 'block';
+            });
+        }
+
+        window.onload = renderNewspaper;
+    </script>
+</body>
+</html>
