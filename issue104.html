@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Imperial Times - Administratum Archive</title>
+    <link rel="stylesheet" href="news3.css">
+</head>
+<body>
+
+    <div class="parchment">
+        <header class="masthead">
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+    <h1>THE IMPERIAL TIMES</h1>
+    <div class="aquila-box">
+        <img src="https://raw.githubusercontent.com/Masyor/Imperialtimes/main/Aquila.png" 
+             alt="Aquila" class="title-image" crossorigin="anonymous">
+    </div>
+</header>
+
+        <div class="data-bar">
+            <span>Have any of you played Elin? It's a very strange game</span>
+            <span>Issue #104</span>
+        </div>
+
+        <main class="news-grid" id="main-content"></main>
+    </div>
+
+    <button id="download-btn" onclick="downloadNewspaper()">
+        Archive for Administratum
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        /**
+         * type: 'feature' (3 col), 'mid' (2 col), 'standard' (1 col), 'sidebar' (box)
+                title: `TITLE`,
+                author: `name`,
+                type: `see above`,
+                image: `link`,
+                caption: `cap`,
+                content: `blah`
+         */
+        const issueData = [
+                                  {
+                title: `BLOOD, COIN AND STEEL`,
+                author: `paradoxinteractive`,
+                type: `feature`,
+                content: `Back on the Scantillian Front, a series of increasingly bitter "Bid Wars" have erupted between several Imperial noble households including house Orell and Scark. What began as a competition over lucrative contracts and administrative influence has since escalated into open hostilities, with at least two households descending into civil war over their respective bids.
+
+The origins of the conflict remain unclear. However, in the five months since its emergence, the situation has deteriorated considerably. Two planets have required direct intervention by the Imperial Navy, while another has had its Imperial Tithe increased in response to the disruption caused by the conflict. Reports of Imperial resources being misappropriated, including the diversion of Planetary Defence Monitors, have prompted unprecedented intervention by both the Imperial Navy and Astra Militarum, with Imperial authorities assuming direct control over several affected territories.
+
+Despite these measures, the Bid Wars have continued unabated. Seven senior Administratum officials have been murdered to date, all believed to have been targeted because of their connections to the ongoing dispute. Investigations into the killings remain underway, though the extent of corruption and collusion within the competing households has made determining responsibility increasingly difficult.
+
+With Imperial resources continuing to be squandered, administrative authority undermined, and entire planetary governments drawn into the fighting, Imperial observers fear that the conflict is approaching a breaking point. Unless the competing households are brought to heel, the Scantillian Front may soon find itself facing a far larger crisis than a simple dispute over coin and contracts.`
+            },
+            {
+                title: `REMEMBER WHAT GOOD THE LEX DOES`,
+                author: `end_of_a_leg`,
+                type: `sidebar`,
+                rowSpan: 2,
+                content: `Have you seen upsetting sights, such as a hab-block being purged by your local PDF? Does it upset you to see a brave Arbites trooper gun down a group of civilians? Would you protest at the thought of imperial citizens being pressed into labor or military service? Well then you might be a heretic.
+
+All of the situations described above are legitimate functions of the Administratum, and are lawfully carried out by its subsidiaries. None are more diligent in this duty than the notorious Adeptus Arbites.
+
+Bold enforcers of the Lex Imperialis who will stop at nothing to see that justice prevails. If you see them operating in an official capacity, get out of their way. Do not hide, as hiding may be seen as seditious behavior. Do not run, for only a heretic would run from the Adeptus Arbites. Instead, stand out of the Arbites way, bow your head, and salute them with the sign of the aquilla. If you do this, then you may survive whatever sentence the trooper deems fitting for the crimes of loitering, suspicious behavior, and oxygen theft. Remember to always pay your taxes and pray to the emperor, because the Arbites are always watching. When they are sent, it is because you are guilty. Even if you are innocent, you are guilty of wasting their time, which is a crime punishable by death.`
+            },
+          {
+                title: `News from the Aurora Regalis`,
+                author: `sirdb78`,
+                type: `mid`,
+                content: `Word has spread from those who have seen the flagship of House Du Sol that the crews aboard seem to be undergoing stricter training as they continue toward the edge of the explored galaxy and into unexplored regions. Rumor has it that Captain Soren Du Sol plans to enter the unexplored region to see what mysteries he might uncover while also trying to find more territories to bring under the Imperium of Man. 
+
+In addition, there is a rumor that the Warrant of Trade will be passed down to Soren, as he has nearly proven himself to the board selected by his parents, Maximus and Seraphina. That said, there is not enough proof to confirm whether this is true; however, as of now, Soren is the only heir who has gained even an ounce of respect from the board. The other candidates are too focused on luxury and excess rather than fulfilling their duties. 
+
+On other news, there has also been one final report of a cybermastiff that has found its way aboard the Aurora Regalis with no owner in sight. If anyone has information on who this cybermastiff is, or might be able to access its memory so it can be returned, House Du Sol would appreciate you reaching out. Regardless, the cybermastiff will continue to receive the care and attention that it needs while it remains a guest aboard the Aurora Regalis.`
+            },
+            {
+                title: `Accusations of Tech-Heresy`,
+                author: `mourhurst`,
+                type: `mid`,
+                content: `The Adeptus Mechanicus, more specifically, Mars, has requested the Malagra to investigate into the technological practices of the Lamian Mechanicus following reports that Archmagos Lamiara-9 Ve and her subordinate Magi have developed a locally manufactured variant of the ancient Volkite weaponry. Experiments describe the resulting weapon as capable of projecting concentrated orange beams like an actual Volkire weapon. The Lamian Mechanicus claim the construction relied upon a Volkite Pistol from an unknown donator. According to the initial allegations of tech-heresy, the Lamian Mechanicus have performed unsanctioned modifications and innovated upon the baseline design. Martian representatives have reportedly requested access to know who the donator was, technical schematics, manufacturing records for the Lamia Pattern derivative, records of experimental testing, identification of all components and materials substituted during production.`
+            },
+          {
+                title: `Ardent Hollow Falls Silent`,
+                author: `bot_valley`,
+                type: `feature`,
+                content: `Legio Ignatum entered the Khoros Cathedral Complex on the fourth day, a day later than projected. The Pyre of Judgement levelled the central nave with a single volcano cannon salvo, and the Reavers destroyed the two remaining bastions. Dark Apostle Kul'Varan was not found among the dead.
+
+The Word Bearers' vox-broadcast ended at the moment the nave fell, mid-name. Princeps Seniorus Halvard Thane reports no casualties in the Legio, though the Pyre of Judgement lost one of its two void shield generators and will remain at Ardent Hollow for repairs.
+
+The Ecclesiarchy has announced the cathedral will be reconsecrated within the month. Nobody has said what will be done with the names.`
+            },
+          {
+                title: `THE LIGHTS ABOVE`,
+                author: `nyxgrid`,
+                type: `feature`,
+                content: `The vox crackled for a long time before the Chapter answered. When it did, the voice that came through was not the Captain's superior but a Chief Librarian, his words stripped of ceremony. "Captain. Our augurs confirm it. Seven T'au warships have broken Mandeville Point. They will be in orbit within the hour." The Captain did not move. Around him, the PDF had gone quiet, their cheering long dead, their eyes lifted to the sky.
+
+"Can the fleet reach us?"
+
+"Not in time. You will hold the Hive on your own."
+
+The Commander laughed, a dry, broken sound, and the Captain turned on him. "You knew."
+
+"I knew we would take what you would not give." The xenos smiled through cracked lips. "Your skies are ours again."
+
+The old colonel stepped forward, his lasgun trembling. "No." The Captain's voice was flat. "Valerian, fall back to the gates. Sergeant, gather the wounded and the PDF officers. We will need every man who can hold a weapon."
+
+The first drop pods of the T'au came screaming through the clouds an hour later, burning white against the dark. The Captain watched them fall from the rampart, helm in hand, the bells silent behind him. "Brothers, the skies were never ours. Only the ground. We hold it."`
+            }
+        ];
+
+        function renderNewspaper() {
+        const container = document.getElementById('main-content');
+        container.innerHTML = '';
+
+        issueData.forEach(story => {
+            const article = document.createElement('article');
+            
+            // USE THE VARIABLE: If rowSpan exists, use it. Otherwise, default to 1.
+            const spanClass = story.rowSpan ? `span-v-${story.rowSpan}` : '';
+            article.className = `story ${story.type} ${spanClass}`;
+
+            const len = story.title.length;
+            let hSize;
+            if (story.type === 'feature') hSize = len > 25 ? '38px' : '52px';
+            else if (story.type === 'mid') hSize = len > 20 ? '28px' : '38px';
+            else hSize = '24px';
+
+            const paragraphs = story.content.split(/\n+/).filter(p => p.trim() !== '');
+            const formattedContent = paragraphs.map(p => `<p>${p.trim()}</p>`).join('');
+
+            article.innerHTML = `
+                <h2 style="font-size: ${hSize}">${story.title}</h2>
+                <span class="byline">From: ${story.author}</span>
+                <div class="content">
+                    ${story.image ? `<figure class="article-image"><img src="${story.image}"></figure>` : ''}
+                    ${formattedContent}
+                </div>
+            `;
+            container.appendChild(article);
+        });
+
+        applyOrkJitter();
+    }
+
+        function applyOrkJitter() {
+            document.querySelectorAll('.ork-writing').forEach(block => {
+                const words = block.innerText.split(/\s+/);
+                block.innerHTML = words.map(word => {
+                    const rot = (Math.random() * 6 - 3).toFixed(2);
+                    return `<span style="display:inline-block; transform:rotate(${rot}deg); margin-right:5px;">${word}</span>`;
+                }).join('');
+            });
+        }
+
+        function downloadNewspaper() {
+            const btn = document.getElementById('download-btn');
+            const paper = document.querySelector('.parchment');
+            btn.style.display = 'none';
+
+            html2canvas(paper, {
+                backgroundColor: "#080808",
+                scale: 2,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Imperial-Times.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                btn.style.display = 'block';
+            });
+        }
+
+        window.onload = renderNewspaper;
+    </script>
+</body>
+</html>
